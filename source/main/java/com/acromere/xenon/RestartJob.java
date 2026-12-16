@@ -179,7 +179,9 @@ public class RestartJob {
 					// ...and update the program launcher
 					if( update.getCard().equals( program.getCard() ) ) {
 						ucb.add( UpdateTask.PERMISSIONS, "777", launchPath );
-						if( OperatingSystem.isUnix() ) ucb.add( UpdateTask.PERMISSIONS, "777", targetPath + "/lib/runtime/lib/jspawnhelper" );
+						String jspawnPath = targetPath + "/lib/runtime/lib/jspawnhelper";
+						if( OperatingSystem.isMac() ) jspawnPath = targetPath + "/Contents/runtime/Contents/Home/lib/jspawnhelper";
+						if( OperatingSystem.isUnix() ) ucb.add( UpdateTask.PERMISSIONS, "777", jspawnPath );
 					}
 
 					// Cleanup
