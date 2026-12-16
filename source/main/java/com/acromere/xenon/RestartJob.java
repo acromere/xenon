@@ -60,7 +60,7 @@ public class RestartJob {
 	@Getter
 	private volatile String[] additionalParameters;
 
-	private volatile ProcessBuilder builder;
+	private ProcessBuilder builder;
 
 	private final Path updateCommandFile;
 
@@ -70,7 +70,7 @@ public class RestartJob {
 		log.atDebug().log( "Restart job initialized." );
 	}
 
-	public void setMode( Mode mode, String... additionalParameters ) {
+	public synchronized void setMode( Mode mode, String... additionalParameters ) {
 		if( this.mode == mode ) return;
 
 		if( mode == Mode.UPDATE ) stageUpdater();
@@ -179,7 +179,9 @@ public class RestartJob {
 					// ...and update the program launcher
 					if( update.getCard().equals( program.getCard() ) ) {
 						ucb.add( UpdateTask.PERMISSIONS, "777", launchPath );
-						if( OperatingSystem.isUnix() ) ucb.add( UpdateTask.PERMISSIONS, "777", targetPath + "/lib/runtime/lib/jspawnhelper" );
+						String jspawnPath = targetPath + "/lib/runtime/lib/jspawnhelper";
+						if( OperatingSystem.isMac() ) jspawnPath = targetPath + "/Contents/runtime/Contents/Home/lib/jspawnhelper";
+						if( OperatingSystem.isUnix() ) ucb.add( UpdateTask.PERMISSIONS, "777", jspawnPath );
 					}
 
 					// Cleanup
@@ -211,7 +213,7 @@ public class RestartJob {
 		return ucb.toString();
 	}
 
-	public void start() {
+	public synchronized void start() {
 		if( builder == null ) return;
 
 		if( mode == Mode.UPDATE ) program.setUpdateInProgress( true );
