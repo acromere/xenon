@@ -23,8 +23,9 @@ public class UpdateManagerTest extends ProgramTestCase {
 			dataFolder = Path.of( "C:\\Users\\user\\.config\\xenon" );
 		}
 
+		String updaterFolderAppName = OperatingSystem.isMac() ? "Updater.app" : "updater";
 		Path updatesFolder = dataFolder.resolve( "updates" );
-		Path updaterFolder = updatesFolder.resolve( "updater" );
+		Path updaterFolder = updatesFolder.resolve( updaterFolderAppName );
 		Path expectedUpdaterLauncher = updaterFolder.resolve( binPath );
 
 		assertThat( UpdateManager.calcUpdaterLauncher( homeFolder, updatesFolder, prefix, "" ) ).isEqualTo( expectedUpdaterLauncher );

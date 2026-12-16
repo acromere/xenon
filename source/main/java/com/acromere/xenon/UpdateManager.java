@@ -1,6 +1,7 @@
 package com.acromere.xenon;
 
 import com.acromere.util.OperatingSystem;
+import lombok.Getter;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -8,12 +9,16 @@ import java.util.concurrent.TimeUnit;
 
 public class UpdateManager {
 
+	@Getter
 	private final Xenon program;
 
+	@Getter
 	private final String prefix;
 
+	@Getter
 	private final Path updaterFolder;
 
+	@Getter
 	private final Path updaterLauncher;
 
 	private StageUpdaterTask stageUpdaterTask;
@@ -46,28 +51,13 @@ public class UpdateManager {
 			Path updaterFolder = Paths.get( System.getProperty( "user.dir" ), updaterTarget );
 			updaterLauncher = updaterFolder.resolve( OperatingSystem.getJavaLauncherName() );
 		} else if( home.getRoot().equals( javaLauncher.getRoot() ) ) {
-			Path updaterFolder = updatesFolder.resolve( "updater" );
+			String updaterAppFolderName = OperatingSystem.isMac() ? "Updater.app" : "updater";
+			Path updaterFolder = updatesFolder.resolve( updaterAppFolderName );
 			updaterLauncher = updaterFolder.resolve( home.relativize( javaLauncher ) );
 		} else {
 			updaterLauncher = javaLauncher;
 		}
 
-		return updaterLauncher;
-	}
-
-	public Xenon getProgram() {
-		return program;
-	}
-
-	public String getPrefix() {
-		return prefix;
-	}
-
-	public Path getUpdaterFolder() {
-		return updaterFolder;
-	}
-
-	public Path getUpdaterLauncher() {
 		return updaterLauncher;
 	}
 
