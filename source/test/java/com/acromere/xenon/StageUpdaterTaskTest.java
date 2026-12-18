@@ -29,7 +29,7 @@ public class StageUpdaterTaskTest extends BaseFullXenonTestCase {
 		Path updaterTarget = task.getUpdaterTarget();
 
 		if( OperatingSystem.isWindows() ) {
-			assertThat( updaterTarget.toString() ).endsWith( "updates/updater" );
+			assertThat( updaterTarget.toString() ).endsWith( "updates\\updater" );
 		} else if( OperatingSystem.isMac() ) {
 			assertThat( updaterTarget.toString() ).endsWith( "updates/Updater.app" );
 		} else {
