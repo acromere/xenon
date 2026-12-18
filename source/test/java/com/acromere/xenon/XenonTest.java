@@ -12,9 +12,11 @@ public class XenonTest extends ProgramTestCase {
 	@Test
 	void testGetHomeFromLauncherPathForJPackage() {
 		if( OperatingSystem.isWindows() ) {
-			assertThat( getProgram().getHomeFromLauncherPath() ).isEqualTo( Path.of( "C:\\Program Files\\Xenon" ) );
-		} else {
-			assertThat( getProgram().getHomeFromLauncherPath() ).isEqualTo( Path.of( "/opt/xenon" ) );
+			assertThat( getProgram().getHomeFromLauncherPath() ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME_WINDOWS ) );
+		} else if( OperatingSystem.isMac() ) {
+			assertThat( getProgram().getHomeFromLauncherPath() ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME_MACOS ) );
+		} else if( OperatingSystem.isLinux() ) {
+			assertThat( getProgram().getHomeFromLauncherPath() ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME ) );
 		}
 	}
 
@@ -28,8 +30,13 @@ public class XenonTest extends ProgramTestCase {
 
 	@Test
 	void getHomeFromLauncherPath() {
-		assertThat( getProgram().getHomeFromLauncherPath( "C:/Program Files/Xenon/Xenon.exe", true ) ).isEqualTo( Path.of( "C:/Program Files/Xenon" ) );
-		assertThat( getProgram().getHomeFromLauncherPath( "/opt/xenon/bin/xenon", false ) ).isEqualTo( Path.of( "/opt/xenon" ) );
+		if( OperatingSystem.isWindows() ) {
+			assertThat( getProgram().getHomeFromLauncherPath( SAMPLE_PROGRAM_LAUNCHER_WINDOWS ) ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME_WINDOWS ) );
+		} else if( OperatingSystem.isMac() ) {
+			assertThat( getProgram().getHomeFromLauncherPath( SAMPLE_PROGRAM_LAUNCHER_MACOS ) ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME_MACOS ) );
+		} else {
+			assertThat( getProgram().getHomeFromLauncherPath( SAMPLE_PROGRAM_LAUNCHER ) ).isEqualTo( Path.of( SAMPLE_PROGRAM_HOME ) );
+		}
 	}
 
 }

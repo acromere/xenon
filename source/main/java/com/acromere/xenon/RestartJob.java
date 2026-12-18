@@ -66,7 +66,7 @@ public class RestartJob {
 
 	RestartJob( Xenon program ) {
 		this.program = program;
-		this.updateCommandFile = program.getUpdateManager().getUpdaterFolder().resolve( "update.commands.txt" );
+		this.updateCommandFile = program.getUpdateManager().getUpdaterTarget().resolve( "update.commands.txt" );
 		log.atDebug().log( "Restart job initialized." );
 	}
 
@@ -110,7 +110,7 @@ public class RestartJob {
 		UpdateManager manager = program.getUpdateManager();
 
 		List<String> updaterLaunchCommands = new ArrayList<>( List.of( manager.getUpdaterLauncher().toString() ) );
-		Path updaterFolder = manager.getUpdaterFolder();
+		Path updaterFolder = manager.getUpdaterTarget();
 		String updatingProgramText = Rb.textOr( RbKey.UPDATE, "updating", "Updating {0}", program.getCard().getName() );
 		String logFolder = PathUtil.getParent( Log.getLogFile() );
 		if( logFolder != null ) logFolder = logFolder.replace( "%h", System.getProperty( "user.home" ) );

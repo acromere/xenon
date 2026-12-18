@@ -1340,13 +1340,19 @@ public class Xenon extends Application implements XenonProgram {
 
 	@Override
 	public Path getHomeFromLauncherPath() {
-		return getHomeFromLauncherPath( OperatingSystem.getJavaLauncherPath(), OperatingSystem.isWindows() );
+		return getHomeFromLauncherPath( OperatingSystem.getJavaLauncherPath() );
 	}
 
-	Path getHomeFromLauncherPath( String launcherPath, boolean isWindows ) {
+	Path getHomeFromLauncherPath( String launcherPath ) {
 		if( launcherPath == null ) return null;
-		Path path = Paths.get( launcherPath ).getParent();
-		return isWindows ? path : path.getParent();
+		Path path = Paths.get( launcherPath );
+		if( OperatingSystem.isWindows() ) {
+			return path.getParent();
+		} else if( OperatingSystem.isMac() ) {
+			return path.getParent().getParent().getParent();
+		} else {
+			return path.getParent().getParent();
+		}
 	}
 
 	private void registerActionHandlers() {
