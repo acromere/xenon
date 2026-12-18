@@ -16,7 +16,10 @@ public class UpdateManager {
 	private final String prefix;
 
 	@Getter
-	private final Path updaterFolder;
+	private final Path updaterSource;
+
+	@Getter
+	private final Path updaterTarget;
 
 	@Getter
 	private final Path updaterLauncher;
@@ -27,14 +30,33 @@ public class UpdateManager {
 		this.program = program;
 		this.prefix = program.getCard().getArtifact() + "-updater";
 
-		updaterLauncher = calcUpdaterLauncher( program.getHomeFolder(), program.getProductManager().getUpdatesFolder(), prefix, program.getMode() );
+		updaterSource = calcUpdaterSource( program.getHomeFolder(), program.getProductManager().getUpdatesFolder(), prefix, program.getMode() );
+
+		updaterTarget = calcUpdaterTarget( program.getHomeFolder(), program.getProductManager().getUpdatesFolder(), prefix, program.getMode() );
 
 		// Linux and Mac launcher is in a /bin folder. Windows is not.
-		if( OperatingSystem.isWindows() ) {
-			updaterFolder = updaterLauncher.getParent();
+		updaterLauncher = calcUpdaterLauncher( program.getHomeFolder(), program.getProductManager().getUpdatesFolder(), prefix, program.getMode() );
+	}
+
+	public static Path calcUpdaterSource( Path home, Path updatesFolder, String prefix, String mode ) {
+		return OperatingSystem.getJPackageAppRoot();
+	}
+
+	public static Path calcUpdaterTarget( Path home, Path updatesFolder, String prefix, String mode  ) {
+//		if( OperatingSystem.isWindows() ) {
+//			return updaterLauncher.getParent();
+//		} else {
+//			return updaterLauncher.getParent().getParent();
+//		}
+		Path updaterFolder;
+		if( XenonMode.DEV.equals( mode ) ) {
+			String updaterTarget = "target/" + prefix;
+			updaterFolder = Paths.get( System.getProperty( "user.dir" ), updaterTarget );
 		} else {
-			updaterFolder = updaterLauncher.getParent().getParent();
+			String updaterAppFolderName = OperatingSystem.isMac() ? "Updater.app" : "updater";
+			updaterFolder = updatesFolder.resolve( updaterAppFolderName );
 		}
+		return updaterFolder;
 	}
 
 	public static Path calcUpdaterLauncher( Path home, Path updatesFolder, String prefix, String mode ) {

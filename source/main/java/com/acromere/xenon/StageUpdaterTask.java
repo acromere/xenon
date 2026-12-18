@@ -23,8 +23,16 @@ public class StageUpdaterTask extends Task<Void> {
 
 	private final Xenon program;
 
+	@Getter
+	private final Path updaterSource;
+
+	@Getter
+	private final Path updaterTarget;
+
 	StageUpdaterTask( Xenon program ) {
 		this.program = program;
+		this.updaterSource = program.getUpdateManager().getUpdaterSource();
+		this.updaterTarget = program.getUpdateManager().getUpdaterTarget();
 	}
 
 	@Override
@@ -34,15 +42,12 @@ public class StageUpdaterTask extends Task<Void> {
 		// Cleanup from prior updates
 		removePriorFolders( manager );
 
-		// Determine where to put the updater
-		Path updaterHome = manager.getUpdaterFolder();
-
 		// Create the updater home folders
-		Files.createDirectories( updaterHome );
+		Files.createDirectories( updaterTarget );
 
 		// Copy everything needed for the updater
-		log.atFine().log( "Copy %s to %s", program.getHomeFolder(), updaterHome );
-		if( !FileUtil.copy( program.getHomeFolder(), updaterHome ) ) log.atWarn().log( "Failed to stage updater at: %s", updaterHome );
+		log.atFine().log( "Copy %s to %s", program.getHomeFolder(), updaterTarget );
+		if( !FileUtil.copy( updaterSource, updaterTarget ) ) log.atWarn().log( "Failed to stage updater at: %s", updaterTarget );
 
 		// NOTE Do not mark the updater files to be deleted on exit
 		// because they need to exist for the updater to start after the JVM exits
@@ -57,8 +62,8 @@ public class StageUpdaterTask extends Task<Void> {
 		}
 
 		// Fix the permission on jspawnhelper
-		Path jspawnhelper = updaterHome.resolve( "lib/runtime/lib/jspawnhelper" );
-		if( OperatingSystem.isMac() ) jspawnhelper = updaterHome.resolve( "Contents/runtime/Contents/Home/lib/jspawnhelper" );
+		Path jspawnhelper = updaterTarget.resolve( "lib/runtime/lib/jspawnhelper" );
+		if( OperatingSystem.isMac() ) jspawnhelper = updaterTarget.resolve( "Contents/runtime/Contents/Home/lib/jspawnhelper" );
 		if( Files.exists( jspawnhelper ) ) {
 			boolean result = jspawnhelper.toFile().setExecutable( true, false );
 			if( !result ) log.atWarning().log( "Unable to make jspawnhelper executable: %s", jspawnhelper );
@@ -77,8 +82,8 @@ public class StageUpdaterTask extends Task<Void> {
 	 */
 	private void removePriorFolders( UpdateManager manager ) throws IOException {
 		String prefix = manager.getPrefix();
-		if( !Files.exists( manager.getUpdaterFolder() ) ) return;
-		try( Stream<Path> paths = Files.list( manager.getUpdaterFolder() ) ) {
+		if( !Files.exists( manager.getUpdaterTarget() ) ) return;
+		try( Stream<Path> paths = Files.list( manager.getUpdaterTarget() ) ) {
 			paths.filter( ( p ) -> p.getFileName().toString().startsWith( prefix ) ).forEach( ( p ) -> {
 				log.atFine().log( "Delete prior updater file: %s", p.getFileName() );
 				try {
