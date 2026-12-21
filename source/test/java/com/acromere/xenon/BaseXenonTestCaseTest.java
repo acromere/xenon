@@ -11,8 +11,6 @@ public class BaseXenonTestCaseTest extends BaseXenonTestCase{
 	void checkJPackageAppPathConstant() {
 		if( OperatingSystem.isWindows() ) {
 			assertThat( System.getProperty( OperatingSystem.JPACKAGE_APP_PATH ) ).isEqualTo( "C:\\Program Files\\Xenon\\Xenon.exe" );
-			assertThat( OperatingSystem.getJavaJPackageRoot() ).isEqualTo( "C:/Program Files/Xenon" );
-			assertThat( OperatingSystem.getJavaLauncherPath()).isEqualTo( "C:/Program Files/Xenon/Xenon.exe" );
 		} else if( OperatingSystem.isMac() ) {
 			assertThat( System.getProperty( OperatingSystem.JPACKAGE_APP_PATH ) ).isEqualTo( "/Applications/Xenon.app/Contents/MacOS/Xenon" );
 		} else {
@@ -23,7 +21,7 @@ public class BaseXenonTestCaseTest extends BaseXenonTestCase{
 	@Test
 	void checkAppRoot() {
 		if( OperatingSystem.isWindows() ) {
-			assertThat( OperatingSystem.getJavaJPackageRoot() ).isEqualTo( "C:/Program Files/Xenon" );
+			assertThat( OperatingSystem.getJavaJPackageRoot() ).isEqualTo( "C:\\Program Files\\Xenon" );
 		} else if( OperatingSystem.isMac() ) {
 			assertThat( OperatingSystem.getJavaJPackageRoot() ).isEqualTo( "/Applications/Xenon.app" );
 		} else {
@@ -34,7 +32,7 @@ public class BaseXenonTestCaseTest extends BaseXenonTestCase{
 	@Test
 	void checkAppLauncherPath() {
 		if( OperatingSystem.isWindows() ) {
-			assertThat( OperatingSystem.getJavaLauncherPath() ).isEqualTo( "C:/Program Files/Xenon/Xenon.exe" );
+			assertThat( OperatingSystem.getJavaLauncherPath() ).isEqualTo( "C:\\Program Files\\Xenon\\Xenon.exe" );
 		} else if( OperatingSystem.isMac() ) {
 			assertThat( OperatingSystem.getJavaLauncherPath() ).isEqualTo( "/Applications/Xenon.app/Contents/MacOS/Xenon" );
 		} else {
