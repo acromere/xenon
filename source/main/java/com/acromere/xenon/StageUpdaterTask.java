@@ -37,6 +37,11 @@ public class StageUpdaterTask extends Task<Void> {
 
 	@Override
 	public Void call() throws Exception {
+		if( !Files.exists( updaterSource ) ) {
+			log.atWarn().log( "Updater source does not exist: %s", updaterSource );
+			return null;
+		}
+
 		UpdateManager manager = getProgram().getUpdateManager();
 
 		// Cleanup from prior updates
@@ -46,7 +51,7 @@ public class StageUpdaterTask extends Task<Void> {
 		Files.createDirectories( updaterTarget );
 
 		// Copy everything needed for the updater
-		log.atFine().log( "Copy %s to %s", program.getHomeFolder(), updaterTarget );
+		log.atDebug().log( "Copy %s to %s", updaterSource, updaterTarget );
 		if( !FileUtil.copy( updaterSource, updaterTarget ) ) log.atWarn().log( "Failed to stage updater at: %s", updaterTarget );
 
 		// NOTE Do not mark the updater files to be deleted on exit

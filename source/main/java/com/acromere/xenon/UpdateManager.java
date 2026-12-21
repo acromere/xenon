@@ -39,15 +39,10 @@ public class UpdateManager {
 	}
 
 	public static Path calcUpdaterSource( Path home, Path updatesFolder, String prefix, String mode ) {
-		return OperatingSystem.getJPackageAppRoot();
+		return Paths.get(OperatingSystem.getJavaJPackageRoot());
 	}
 
 	public static Path calcUpdaterTarget( Path home, Path updatesFolder, String prefix, String mode  ) {
-//		if( OperatingSystem.isWindows() ) {
-//			return updaterLauncher.getParent();
-//		} else {
-//			return updaterLauncher.getParent().getParent();
-//		}
 		Path updaterFolder;
 		if( XenonMode.DEV.equals( mode ) ) {
 			String updaterTarget = "target/" + prefix;
@@ -84,7 +79,10 @@ public class UpdateManager {
 	}
 
 	public synchronized StageUpdaterTask stageUpdater() {
-		if( stageUpdaterTask == null ) getProgram().getTaskManager().submit( stageUpdaterTask = new StageUpdaterTask( getProgram() ) );
+		if( stageUpdaterTask == null ) {
+			stageUpdaterTask = new StageUpdaterTask( getProgram() );
+			getProgram().getTaskManager().submit( stageUpdaterTask );
+		}
 		return stageUpdaterTask;
 	}
 
