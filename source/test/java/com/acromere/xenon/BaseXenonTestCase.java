@@ -39,13 +39,13 @@ public abstract class BaseXenonTestCase extends BaseForAllTests {
 	@BeforeEach
 	protected void setup() throws Exception {
 		if( OperatingSystem.isWindows() ) {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_WINDOWS );
+			//System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_WINDOWS );
 			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER_WINDOWS );
 		} else if( OperatingSystem.isMac() ) {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_MACOS );
+			//System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME_MACOS );
 			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER_MACOS );
 		} else {
-			System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME );
+			//System.setProperty( OperatingSystem.JPACKAGE_APP_ROOT, SAMPLE_PROGRAM_HOME );
 			System.setProperty( OperatingSystem.JPACKAGE_APP_PATH, SAMPLE_PROGRAM_LAUNCHER );
 		}
 
