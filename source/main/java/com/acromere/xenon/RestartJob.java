@@ -175,7 +175,11 @@ public class RestartJob {
 					// Move the current product to the backup path
 					ucb.add( UpdateTask.MOVE, targetPath, backupPath );
 					// ...and unpack the update
-					ucb.add( UpdateTask.UNPACK, updatePath, targetPath );
+					if( OperatingSystem.isMac() && update.getCard().equals( program.getCard() ) ) {
+						ucb.add( UpdateTask.UNPACK, updatePath, targetPath + "/Contents" );
+					} else {
+						ucb.add( UpdateTask.UNPACK, updatePath, targetPath );
+					}
 					// ...and update the program launcher
 					if( update.getCard().equals( program.getCard() ) ) {
 						ucb.add( UpdateTask.PERMISSIONS, "777", launchPath );
