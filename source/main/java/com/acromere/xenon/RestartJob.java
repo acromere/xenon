@@ -175,7 +175,7 @@ public class RestartJob {
 					// Move the current product to the backup path
 					ucb.add( UpdateTask.MOVE, targetPath, backupPath );
 					// ...and unpack the update
-					if( OperatingSystem.isMac() && update.getCard().equals( program.getCard() ) ) {
+					if( update.getCard().equals( program.getCard() ) && OperatingSystem.isMac() ) {
 						ucb.add( UpdateTask.UNPACK, updatePath, targetPath + "/Contents" );
 					} else {
 						ucb.add( UpdateTask.UNPACK, updatePath, targetPath );
