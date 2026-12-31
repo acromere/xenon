@@ -227,7 +227,7 @@ public class Workspace extends Stage implements WritableIdentity {
 		// Create the standard toolbar
 		toolbarToolStart = new Separator();
 		toolbarToolEnd = ToolBarFactory.createSpring();
-		toolbar = createProgramToolBar( program, toolbarToolStart, toolbarToolEnd );
+		toolbar = createProgramToolBar( program, toolbarToolEnd );
 
 		// Create the action bar
 		actionBar = createActionBar( program, workspaceActionBar, toolbar );
@@ -392,10 +392,9 @@ public class Workspace extends Stage implements WritableIdentity {
 		return programMenuBar;
 	}
 
-	private ToolBar createProgramToolBar( Xenon program, Node toolbarToolStart, Node toolbarToolEnd ) {
+	private ToolBar createProgramToolBar( Xenon program, Node toolbarToolEnd ) {
 		ToolBar toolbar = ToolBarFactory.createToolBar( program );
-		toolbar.getItems().addFirst( toolbarToolStart );
-		toolbar.getItems().addLast( toolbarToolEnd );
+		toolbar.getItems().add( toolbarToolEnd );
 		return toolbar;
 	}
 
