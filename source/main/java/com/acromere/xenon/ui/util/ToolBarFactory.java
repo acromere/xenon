@@ -52,6 +52,7 @@ public class ToolBarFactory extends NavFactory {
 		return createToolBarButton( program, new Token( id ) );
 	}
 
+	@SuppressWarnings( "unused" )
 	private static Node createToolBarItem( Xenon program, ToolBar toolbar, Token item, PopupWindow popup ) {
 		if( item.getType() == Token.Type.SEPARATOR ) {
 			return new Separator();
@@ -72,7 +73,7 @@ public class ToolBarFactory extends NavFactory {
 		Button button = commonCreateToolBarButton( program, item );
 
 		ActionProxy action = program.getActionLibrary().getAction( item.getId() );
-		button.addEventHandler( MouseEvent.MOUSE_PRESSED, e -> action.fire() );
+		button.addEventHandler( MouseEvent.MOUSE_PRESSED, _ -> action.fire() );
 
 		return button;
 	}
@@ -89,25 +90,26 @@ public class ToolBarFactory extends NavFactory {
 		tray.getStyleClass().addAll( "action-tray", "action-tool-tray" );
 		tray.getItems().addAll( item.getChildren().stream().map( t -> createToolBarItem( program, tray, t, popup ) ).toList() );
 		tray.setOrientation( rotate( toolbar.getOrientation() ) );
-		toolbar.orientationProperty().addListener( ( p, o, n ) -> tray.setOrientation( rotate( toolbar.getOrientation() ) ) );
+		toolbar.orientationProperty().addListener( ( _, _, _ ) -> tray.setOrientation( rotate( toolbar.getOrientation() ) ) );
 
 		popup.getContent().add( tray );
 
 		Button button = commonCreateToolBarButton( program, item );
 		button.getStyleClass().add( "toolbar-tray-trigger-button" );
-		button.setOnMousePressed( ( e ) -> doToggleTrayDialog( button, popup ) );
+		button.setOnMousePressed( ( _ ) -> doToggleTrayDialog( button, popup ) );
 		button.setDisable( false );
 
 		return button;
 	}
 
+	@SuppressWarnings( "unused" )
 	private static Button createToolMenu( Xenon program, ToolBar toolbar, Token item ) {
 		ContextMenu menu = MenuBarFactory.createContextMenu( program, item, true );
 		menu.getStyleClass().addAll( "action-tray", "action-menu-tray" );
 
 		Button button = commonCreateToolBarButton( program, item );
 		button.getStyleClass().add( "toolbar-tray-trigger-button" );
-		button.setOnMousePressed( ( e ) -> doToggleTrayDialog( button, menu ) );
+		button.setOnMousePressed( ( _ ) -> doToggleTrayDialog( button, menu ) );
 		button.setDisable( false );
 
 		return button;
@@ -122,8 +124,8 @@ public class ToolBarFactory extends NavFactory {
 		button.setDisable( !action.isEnabled() );
 		button.setGraphic( program.getIconLibrary().getIcon( action.getIcon() ) );
 
-		action.enabledProperty().addListener( ( event ) -> button.setDisable( !action.isEnabled() ) );
-		action.iconProperty().addListener( ( event ) -> button.setGraphic( program.getIconLibrary().getIcon( action.getIcon() ) ) );
+		action.enabledProperty().addListener( ( _ ) -> button.setDisable( !action.isEnabled() ) );
+		action.iconProperty().addListener( ( _ ) -> button.setGraphic( program.getIconLibrary().getIcon( action.getIcon() ) ) );
 
 		return button;
 	}

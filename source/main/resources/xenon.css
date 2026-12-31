@@ -66,12 +66,15 @@ Derived from modena.css
 }
 
 .separator:horizontal .line {
-	-fx-border-color: -fx-text-box-border transparent transparent transparent,
+	-fx-border-color: -fx-accent transparent transparent transparent,
 	-fx-shadow-highlight-color transparent transparent transparent;
+	-fx-border-insets: 0, 1 0 0 0;
 }
 .separator:vertical .line {
 	-fx-border-color: transparent transparent transparent -fx-shadow-highlight-color,
-	transparent transparent transparent -fx-text-box-border;
+	transparent transparent transparent -fx-accent;
+	-fx-border-width: 3, 1;
+	-fx-border-insets: 0, 0 0 0 1;
 }
 
 .text-input {
