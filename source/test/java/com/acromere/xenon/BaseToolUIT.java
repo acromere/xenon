@@ -18,4 +18,11 @@ public abstract class BaseToolUIT extends BaseXenonUIT {
 		robot.clickOn( menuItemId );
 	}
 
+	protected void openToolItems( String... ids ) {
+		for( String id : ids ) {
+			robot.moveTo( id );
+			robot.clickOn( id );
+		}
+	}
+
 }
